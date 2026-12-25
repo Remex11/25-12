@@ -1,0 +1,15 @@
+#!/bin/sh
+
+echo "Сборка проекта"
+if ! dotnet build; then
+    echo "Ошибка: проект не собирается, push отменен"
+    exit 1
+fi
+
+echo "Запуск тестов"
+if ! dotnet test --no-build; then
+    echo "Ошибка: тесты не прошли, push отменен"
+    exit 1
+fi
+
+exit 0

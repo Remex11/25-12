@@ -1,0 +1,18 @@
+#!/bin/sh
+
+message=$(grep -v '^#' "$1" | head -n 1)
+
+if [ -z "$(echo "$message" | tr -d '[:space:]')" ]; then
+    echo "Ошибка: сообщение коммита пустое"
+    exit 1
+fi
+
+if ! echo "$message" | grep -qE '^\[(FEAT|FIX|DOCS|TEST|REFACTOR)\] .+'; then
+    echo "Ошибка: неверный формат сообщения"
+    echo "Нужно: [TYPE] message"
+    echo "Типы: FEAT, FIX, DOCS, TEST, REFACTOR"
+    echo "Пример: [FIX] null pointer crash"
+    exit 1
+fi
+
+exit 0
